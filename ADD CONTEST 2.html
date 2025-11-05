@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelMate – Travel Package Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #fffde7);
+      font-family: 'Poppins', sans-serif;
+    }
+    .card {
+      transition: all 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- Header -->
+  <header class="text-center py-6 bg-blue-600 text-white shadow-md">
+    <h1 class="text-4xl font-bold tracking-wide">🌍 TravelMate</h1>
+    <p class="text-lg italic">Explore. Dream. Discover.</p>
+  </header>
+
+  <!-- Travel Video -->
+  <section class="my-8 text-center fade-in">
+    <video controls autoplay muted loop class="w-3/4 mx-auto rounded-2xl shadow-lg">
+      <source src="https://player.vimeo.com/external/370845187.sd.mp4?s=dc8f9644de1f27db4182f6ed0e9869d6d11f64b4&profile_id=165&oauth2_token_id=57447761" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </section>
+
+  <!-- Pleasant Background Audio -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2bdf2a4bb7.mp3?filename=spring-morning-ambient-11157.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Destination Filter -->
+  <section class="text-center my-8 fade-in">
+    <label for="destination" class="font-semibold text-lg">Choose Destination:</label>
+    <select id="destination" onchange="filterCards()" class="border px-4 py-2 rounded-lg bg-white shadow-sm">
+      <option value="all">All</option>
+      <option value="paris">Paris</option>
+      <option value="maldives">Maldives</option>
+      <option value="bali">Bali</option>
+    </select>
+  </section>
+
+  <!-- Destination Cards -->
+  <section class="grid md:grid-cols-3 sm:grid-cols-1 gap-8 px-8 fade-in">
+    <div class="card bg-white rounded-2xl overflow-hidden shadow-md" data-dest="paris">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" class="w-full h-48 object-cover" alt="Paris">
+      <div class="p-4">
+        <h3 class="text-2xl font-bold mb-2">Paris</h3>
+        <p class="text-gray-600">Experience the charm of lights, art, and romance in France.</p>
+      </div>
+    </div>
+
+    <div class="card bg-white rounded-2xl overflow-hidden shadow-md" data-dest="maldives">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" class="w-full h-48 object-cover" alt="Maldives">
+      <div class="p-4">
+        <h3 class="text-2xl font-bold mb-2">Maldives</h3>
+        <p class="text-gray-600">Relax on turquoise waters and enjoy luxury island living.</p>
+      </div>
+    </div>
+
+    <div class="card bg-white rounded-2xl overflow-hidden shadow-md" data-dest="bali">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600" class="w-full h-48 object-cover" alt="Bali">
+      <div class="p-4">
+        <h3 class="text-2xl font-bold mb-2">Bali</h3>
+        <p class="text-gray-600">Immerse in serene beaches, temples, and tropical bliss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form with Package Input -->
+  <section class="my-10 px-8 text-center fade-in">
+    <h2 class="text-3xl font-bold mb-4">Book Your Destination</h2>
+    <form id="bookingForm" onsubmit="return validateForm()" class="max-w-lg mx-auto bg-white shadow-lg rounded-xl p-6 space-y-4">
+      <input type="text" id="name" placeholder="Enter your name" class="w-full border p-2 rounded-md" />
+      <input type="email" id="email" placeholder="Enter your email" class="w-full border p-2 rounded-md" />
+      <select id="bookDestination" class="w-full border p-2 rounded-md">
+        <option value="">Select Destination</option>
+        <option value="paris">Paris</option>
+        <option value="maldives">Maldives</option>
+        <option value="bali">Bali</option>
+      </select>
+
+      <!-- New Package Input -->
+      <input type="text" id="package" placeholder="Enter Package (e.g. Silver, Gold, Premium)" class="w-full border p-2 rounded-md" />
+
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition">
+        Confirm Booking
+      </button>
+    </form>
+  </section>
+
+  <script>
+    function filterCards() {
+      const value = document.getElementById("destination").value;
+      const cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        card.style.display = (value === "all" || card.dataset.dest === value) ? "block" : "none";
+      });
+    }
+
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const dest = document.getElementById("bookDestination").value;
+      const packageType = document.getElementById("package").value.trim();
+
+      if (!name || !email || !dest || !packageType) {
+        alert("⚠️ Please fill in all fields before booking.");
+        return false;
+      }
+
+      alert(`✅ Booking Confirmed!\nName: ${name}\nDestination: ${dest.toUpperCase()}\nPackage: ${packageType}`);
+      return false; // prevent form submission
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
